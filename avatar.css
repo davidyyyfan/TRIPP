@@ -1,0 +1,313 @@
+.snapMe img,
+.person > div > :is(img, svg),
+.avPreview > :is(canvas, svg, img),
+.crewPics > span > :is(img, svg),
+.crewRow > span > :is(img, svg),
+.authorPic > :is(img, svg) {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+}
+.person > div {
+  flex-shrink: 0;
+}
+.artDialog .mbody {
+  gap: 12px;
+  padding-top: 14px;
+  padding-bottom: 16px;
+}
+#avEditor [hidden] {
+  display: none !important;
+}
+#avEditor button {
+  cursor: pointer;
+  color: inherit;
+  font: inherit;
+  border: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  background: transparent;
+  transition:
+    background 0.15s,
+    transform 0.18s;
+}
+#avEditor button:active {
+  transform: scale(0.95);
+}
+#avEditor .avStage {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 0;
+  border-radius: 23px;
+  background-color: #fff82a;
+  background-image: radial-gradient(#d6cf179c 1.05px, transparent 1.1px);
+  background-size: 13px 13px;
+}
+.avPreview {
+  width: clamp(108px, 18dvh, 158px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 5px solid white;
+  box-shadow: 0 6px 0 #29251e19;
+  background: #fff;
+  overflow: hidden;
+}
+.avPreview canvas {
+  cursor: grab;
+  touch-action: none;
+}
+.avPreview canvas:active {
+  cursor: grabbing;
+}
+#avEditor .avChoose {
+  width: 100%;
+  height: 100%;
+  background: #f7f7f8;
+}
+#avEditor .avMix,
+#avEditor .avReset {
+  position: absolute;
+  bottom: 10px;
+  background: #fff;
+  padding: 8px 11px;
+  border-radius: 22px;
+  font-weight: 700;
+  font-size: 13px;
+  box-shadow: 0 2px 6px #20150112;
+}
+.avMix {
+  right: 10px;
+}
+.avReset {
+  left: 10px;
+}
+.avModes {
+  display: flex;
+  align-items: center;
+  margin: 14px auto 9px;
+  padding: 4px;
+  border-radius: 40px;
+  background: #f1f2f5;
+}
+#avEditor .avModes button {
+  flex: 1;
+  border-radius: 34px;
+  height: 35px;
+  font-size: 14px;
+  font-weight: 750;
+  color: #575863;
+}
+#avEditor .avModes button[aria-pressed='true'] {
+  background: #15151a;
+  color: white;
+}
+.avTabs {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 2px;
+}
+#avEditor .avTabs button {
+  padding: 0;
+  white-space: nowrap;
+  font-size: 14px;
+  font-weight: 700;
+  min-height: 35px;
+  border-radius: 20px;
+}
+#avEditor .avTabs button:hover {
+  background: #f1f2f4;
+}
+#avEditor .avTabs button[aria-pressed='true'] {
+  background: #fffa00;
+}
+.avList {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  margin: 11px 2px 0;
+  gap: 7px;
+  min-height: 134px;
+  align-content: start;
+}
+#avEditor .avList button {
+  display: flex;
+  justify-self: center;
+  position: relative;
+  width: 100%;
+  max-width: 65px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  padding: 3px;
+}
+.avList button span,
+.avList button svg {
+  border-radius: 50%;
+  width: 100%;
+  height: 100%;
+  box-shadow: inset 0 0 0 1px #0001;
+}
+#avEditor .avList button[aria-pressed='true'] {
+  box-shadow: 0 0 0 2.5px #12121a;
+}
+.avList [aria-pressed='true']:after {
+  content: '✓';
+  display: grid;
+  place-items: center;
+  width: 19px;
+  height: 19px;
+  color: #111119;
+  background: #fffa00;
+  border-radius: 50%;
+  position: absolute;
+  right: -1px;
+  bottom: -1px;
+  font-size: 13px;
+  font-weight: 900;
+  border: 1.5px solid #15151a;
+}
+#avEditor .avPhoto {
+  text-align: center;
+  padding: 8px 0;
+}
+#avEditor .avUpload {
+  padding: 10px 22px;
+  background: #f2f3f7;
+  font-weight: 700;
+  font-size: 14px;
+}
+.avHelp,
+.avTip {
+  display: block;
+  color: #676875;
+  font-size: 12px;
+  line-height: 1.55;
+}
+.avHelp {
+  margin-top: 10px;
+}
+.avError {
+  color: #bd284b;
+  font-size: 13px;
+}
+.avZoom {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  font-size: 14px;
+  font-weight: 700;
+  justify-content: center;
+  margin-bottom: 12px;
+}
+.avZoom input {
+  width: 68%;
+  accent-color: #171719;
+}
+.crewBar:empty {
+  display: none;
+}
+.crewButton {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  border: 0;
+  background: #f4f5f8;
+  border-radius: 36px;
+  color: #23232c;
+  padding: 3px 10px 3px 4px;
+  font-size: 13px;
+  font-weight: 650;
+}
+.drawerBody .crewBar {
+  margin: 0 20px 12px;
+}
+.crewButton i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #00ae75;
+}
+.crewPics {
+  display: flex;
+  padding-right: 3px;
+}
+.crewPics > span {
+  display: block;
+  width: 33px;
+  height: 33px;
+  border-radius: 50%;
+  border: 2px solid white;
+}
+.crewPics > span + span {
+  margin-left: -8px;
+}
+.crewRow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 9px 0;
+}
+.crewRow > span {
+  width: 47px;
+  height: 47px;
+  flex-shrink: 0;
+}
+.crewRow b {
+  flex: 1;
+  overflow-wrap: anywhere;
+}
+.crewRow small {
+  font-size: 13px;
+  background: #f2f3f5;
+  padding: 5px 11px;
+  border-radius: 20px;
+}
+.authorPic {
+  display: inline-block;
+  flex: none;
+  width: 31px;
+  height: 31px;
+}
+.logLine b {
+  max-width: 24%;
+  overflow-wrap: anywhere;
+}
+.logLine small {
+  flex-shrink: 0;
+  max-width: 24%;
+}
+@media (max-width: 480px) {
+  .artDialog .mbody {
+    padding: 12px 16px;
+    gap: 9px;
+  }
+  .avList {
+    min-height: 0;
+    grid-auto-rows: min(16.5vw, 62px);
+  }
+  #avEditor .avList button {
+    max-width: min(16.5vw, 62px);
+  }
+  #avEditor .avTabs button {
+    font-size: 13px;
+  }
+  .avPreview {
+    width: clamp(100px, 17dvh, 147px);
+  }
+  #avEditor .avMix,
+  #avEditor .avReset {
+    padding: 8px;
+    font-size: 12px;
+    gap: 3px;
+  }
+  .avMix {
+    right: 6px;
+  }
+  .avReset {
+    left: 6px;
+  }
+}

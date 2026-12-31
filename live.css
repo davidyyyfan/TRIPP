@@ -1,0 +1,95 @@
+.wx-box,
+.fx-box {
+  margin-top: 12px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 13px 15px;
+  background: white;
+  font-size: 0.89rem;
+  min-width: 0;
+}
+.wx-top,
+.wx-tools,
+.fx-info {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  justify-content: space-between;
+}
+.wx-top a {
+  font-size: 0.78rem;
+  color: var(--teal);
+  text-decoration: none;
+}
+.wx-top a:hover {
+  text-decoration: underline;
+}
+.wx-tools {
+  margin-top: 10px;
+}
+.wx-tools select {
+  flex: 1;
+  min-width: 0;
+  text-overflow: ellipsis;
+  min-height: 38px;
+  padding: 6px 8px;
+  font-size: 0.94rem;
+}
+.wx-tools .btn {
+  flex: none;
+}
+.wx-state {
+  margin-top: 9px;
+  line-height: 1.6;
+  color: var(--dark);
+  font-size: 0.88rem;
+  font-variant-numeric: tabular-nums;
+}
+.fx-box {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 9px 10px;
+  background: var(--paper);
+  border-radius: 10px;
+  align-items: end;
+}
+.fx-box .btn {
+  min-height: 44px;
+  font-size: 0.85rem;
+}
+.fx-box[hidden],
+.wx-tools[hidden],
+.wx-archive[hidden] {
+  display: none;
+}
+.wx-archive,
+.wx-report:not(:empty) {
+  margin-top: 9px;
+}
+.wx-report {
+  color: var(--dim);
+  font-size: 0.85rem;
+}
+.fx-info {
+  grid-column: 1/-1;
+  flex-wrap: wrap;
+  font-size: 0.82rem;
+  color: var(--dim);
+  gap: 5px;
+}
+.fx-info b {
+  color: var(--dark);
+  overflow-wrap: anywhere;
+}
+@media (max-width: 400px) {
+  .wx-box,
+  .fx-box {
+    padding: 10px;
+  }
+  .fx-box .btn {
+    padding: 0 8px;
+  }
+  .fx-box .field span {
+    font-size: 0.79rem;
+  }
+}

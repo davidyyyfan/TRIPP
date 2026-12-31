@@ -1,0 +1,925 @@
+.bubble,
+#route .jm-directions {
+  position: absolute;
+  left: var(--mid);
+  bottom: 116px;
+  transform: translateX(-50%);
+  border-radius: 24px;
+  background: #fff;
+  width: min(calc(100% - var(--pLeft) - 104px), 425px);
+  z-index: 4;
+  box-shadow: var(--shadow);
+  padding: 16px;
+  max-height: calc(100dvh - 220px);
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+#route .jm-directions {
+  display: none;
+}
+.routing #route .jm-directions {
+  display: block;
+}
+.directionHeading {
+  justify-content: space-between;
+  margin-bottom: 9px;
+}
+.directionHeading b {
+  font-size: 18px;
+}
+.directionHeading .round,
+#weather .round,
+.popHead .round {
+  height: 32px;
+  min-height: 32px;
+  width: 32px;
+  background: var(--card);
+}
+.popHead .fav {
+  background: none;
+}
+#route .jm-commands {
+  display: flex;
+}
+#route .jm-mode {
+  flex: 1;
+  border-radius: 30px;
+  font-weight: 680;
+  border: 0;
+  background: var(--card);
+  padding: 0 16px;
+  height: 42px;
+}
+#route .jm-btn.jm-go {
+  border-radius: 30px;
+  padding: 0 19px;
+  height: 42px;
+  background: var(--yellow);
+  color: #101013;
+  font-weight: 800;
+}
+#route .jm-summary {
+  font-size: 15px;
+  padding: 8px 0 4px;
+  color: #222;
+}
+#route .jm-leg {
+  gap: 7px;
+}
+#route .jm-privacy {
+  font-size: 11px;
+}
+#weather {
+  top: 87px;
+  left: auto;
+  right: var(--gap);
+  width: min(350px, 82vw);
+  bottom: auto;
+  transform: none;
+  z-index: 6;
+  padding: 10px 16px 18px;
+}
+#weather .round {
+  position: absolute;
+  right: 12px;
+  top: 11px;
+}
+#weather .wx-box {
+  border: 0;
+  background: white;
+  padding: 7px 0 0;
+}
+#weather .wx-top {
+  padding-right: 40px;
+}
+.popHead {
+  gap: 8px;
+}
+.popHead .grow {
+  overflow-wrap: anywhere;
+}
+.popHead h3 {
+  font-size: 16px;
+}
+.popHead small {
+  display: block;
+  font-size: 12px;
+}
+.popActions {
+  margin-top: 14px;
+}
+.popActions .btn {
+  flex: 1;
+  padding: 0 10px;
+  font-size: 14px;
+}
+#pop .note {
+  font-size: 13px;
+  margin: 12px 4px 0;
+}
+.snapSheet .tiles,
+.snapSheet .grid {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.snapSheet .panel {
+  width: 100%;
+  padding: 13px 14px;
+  border-radius: 18px;
+  background: #f7f7fa;
+  border: 0;
+}
+.drawerContent .line {
+  flex-wrap: wrap;
+  padding: 11px 0;
+}
+.drawerContent .line .grow {
+  min-width: 100px;
+}
+.snapSheet .stats {
+  gap: 5px;
+  margin-bottom: 16px;
+}
+.snapSheet .stats > div {
+  padding: 12px 9px;
+  background: var(--card);
+  border: 0;
+}
+.snapSheet .stats > div:first-child {
+  background: var(--yellow);
+  color: #111;
+}
+.snapSheet .stats strong {
+  font-size: 14px;
+}
+.snapSheet .stats span {
+  font-size: 12px;
+}
+.drawerContent .titleLine {
+  margin: 13px 0;
+  gap: 5px;
+}
+.drawerContent .titleLine .btn {
+  font-size: 13px;
+  padding: 0 11px;
+}
+.snapSheet .subtools {
+  margin: 0 0 7px;
+}
+.snapSheet .empty {
+  padding: 28px 12px;
+}
+.snapSheet .empty > svg {
+  color: #101014;
+}
+.snapSheet .empty h3 {
+  font-size: 17px;
+}
+.snapSheet .muted {
+  font-size: 13px;
+}
+.snapSheet .line h3 {
+  font-size: 15px;
+}
+.checkline .tick {
+  font-weight: 530;
+}
+.done > span {
+  color: #111;
+  background: var(--yellow);
+  border-color: #131314;
+}
+.libBtns {
+  margin-bottom: 20px;
+}
+.libBtns .btn {
+  flex: 1;
+}
+.libCard,
+.tap {
+  width: 100%;
+  padding: 10px 6px;
+  gap: 12px;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+.libCard + .libCard,
+.tap + .tap {
+  border-top: 1px solid var(--line);
+}
+.libCard:hover,
+.tap:hover {
+  background: var(--card);
+  border-radius: 14px;
+}
+.libCard > img,
+.libCard .topic {
+  width: 56px;
+  height: 56px;
+  object-fit: cover;
+  border-radius: 18px;
+  flex-shrink: 0;
+}
+.libCard > div,
+.tap > div {
+  min-width: 0;
+  flex: 1;
+}
+.libCard h3 {
+  font-size: 16px;
+}
+.libCard small,
+.tap small {
+  display: block;
+  margin-top: 4px;
+  font-size: 12px;
+  font-weight: 500;
+}
+.libCard > svg,
+.tap > svg {
+  color: #92929b;
+}
+.libHead {
+  margin-top: 22px;
+}
+.libTip {
+  font-size: 14px;
+  color: var(--dim);
+}
+.person {
+  margin-bottom: 17px;
+}
+.person > div {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  overflow: hidden;
+}
+.person h3 {
+  flex: 1;
+  overflow-wrap: anywhere;
+}
+.tap span {
+  width: 39px;
+  height: 39px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: #f5f5f7;
+}
+.actionList .tap:first-child span {
+  background: var(--yellow);
+}
+dialog,
+dialog.wide {
+  border-radius: 27px;
+  box-shadow: var(--shadow);
+}
+dialog::backdrop {
+  background: #14142360;
+  backdrop-filter: blur(4px);
+}
+.mbody .field :is(input, select, textarea),
+.shareBox input {
+  background: var(--card);
+  border-radius: 13px;
+  border: 1px solid transparent;
+  min-height: 44px;
+}
+.mbody .field :is(input, select, textarea):focus {
+  border-color: #141419;
+  box-shadow: 0 0 0 2px #fffb0088;
+}
+.mhead h2 {
+  font-size: 21px;
+  font-weight: 820;
+}
+.mhead .icon {
+  background: var(--card);
+}
+.stack .btn {
+  border-radius: 14px;
+  justify-content: flex-start;
+}
+.mfoot .primary {
+  padding-inline: 26px;
+}
+.mfoot .btn {
+  font-size: 14px;
+}
+#toast {
+  bottom: 108px;
+  max-width: 88%;
+  z-index: 30;
+  border-radius: 24px;
+}
+.simple {
+  padding: 22px;
+}
+.simple a {
+  font-size: 22px;
+  font-weight: 750;
+  display: flex;
+  align-items: center;
+}
+.tripTitle.planHead {
+  flex-wrap: nowrap;
+}
+.tripTitle.planHead > .grow {
+  min-width: 0;
+}
+.tripTitle .grow h1 {
+  overflow-wrap: anywhere;
+}
+.legTime {
+  font-size: 12px;
+  font-weight: 600;
+  color: #757680;
+  margin-left: 40px;
+  position: relative;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+.legTime[hidden] {
+  display: none;
+}
+.legTime:before {
+  content: '';
+  position: absolute;
+  left: -23px;
+  border-left: 2px dashed #dadddf;
+  height: 4em;
+  z-index: -1;
+}
+.demo .station .thumb {
+  object-position: 62% 50%;
+}
+.demo .station small {
+  gap: 8px;
+  font-size: 13px;
+}
+.demo .station > div .stopTip {
+  font-size: 12px;
+  line-height: 1.45;
+  color: #777981;
+  font-weight: 500;
+  margin-top: 3px;
+  max-width: 220px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+@media (max-height: 830px) {
+  .demo .station > div .stopTip {
+    display: none;
+  }
+}
+@media (min-width: 781px) {
+  .inMobile {
+    display: none !important;
+  }
+}
+@media (max-width: 780px) {
+  .ownerLine .inMobile .miniNew {
+    min-height: 31px;
+    height: 31px;
+    padding: 0 11px;
+    font-size: 12px;
+  }
+  .ownerLine .inMobile .miniNew svg {
+    width: 14px;
+  }
+  .ownerLine .inMobile {
+    display: flex;
+  }
+  .ownerLine .inMobile + .btn {
+    padding-inline: 4px;
+  }
+  .mapPage[data-sheet='half'].editing .ownerLine #state {
+    display: none;
+  }
+  .mapPage[data-sheet='full'] .inMobile {
+    display: none;
+  }
+  .subpage .tripTitle {
+    margin-bottom: 12px;
+  }
+  .demo .station > div .stopTip {
+    display: none;
+  }
+}
+@media (min-width: 781px) and (max-width: 1030px) {
+  .mapPage {
+    --gap: 12px;
+    --panel: 337px;
+  }
+  .appHead {
+    padding: 14px;
+  }
+  .drawerBody {
+    padding-inline: 16px;
+  }
+  .mapTopRight {
+    gap: 6px;
+  }
+  .btn.weatherButton {
+    padding: 0 12px;
+  }
+  .snapDock {
+    width: min(375px, calc(100% - var(--pLeft) - 29px));
+  }
+  .snapMe,
+  .btn.weatherButton,
+  .btn.newDot {
+    height: 44px;
+    min-height: 44px;
+  }
+  .btn.newDot,
+  .snapMe {
+    width: 44px;
+  }
+  .editing #quick {
+    max-width: 48%;
+  }
+  .mapTop {
+    gap: 6px;
+  }
+  .btn.miniNew {
+    padding: 0 13px;
+  }
+  .sheetEnd {
+    padding: 10px 15px 14px;
+  }
+}
+@media (min-width: 781px) and (max-height: 830px) {
+  .mapPage {
+    --gap: 13px;
+  }
+  .appHead {
+    padding: 11px 19px;
+  }
+  .storyRow {
+    padding: 5px 0 11px;
+    margin-bottom: 12px;
+  }
+  .story span {
+    width: 53px;
+    height: 53px;
+  }
+  .storyCaption {
+    display: none;
+  }
+  .tripTitle h1 {
+    font-size: 21px;
+  }
+  .tripTitle {
+    margin-bottom: 11px;
+  }
+  .timeline .station {
+    padding: 7px 2px;
+  }
+  .thumb,
+  .topic {
+    height: 44px;
+    width: 44px;
+    border-radius: 13px;
+  }
+  .sheetEnd {
+    padding: 9px 17px 15px;
+  }
+  .dates {
+    margin-bottom: 6px;
+  }
+}
+@media (max-width: 780px) {
+  .mapPage {
+    --gap: 12px;
+    --mid: 50%;
+    --pLeft: 12px;
+    --panel: 100%;
+    --bottom: calc(67px + env(safe-area-inset-bottom));
+    --half: min(44dvh, 369px);
+  }
+  .mapTop {
+    top: calc(12px + env(safe-area-inset-top));
+    gap: 8px;
+  }
+  .mapTopRight {
+    gap: 7px;
+  }
+  #quick,
+  .editing #quick {
+    width: auto;
+    max-width: none;
+    min-width: 0;
+    flex: 1;
+  }
+  #quick .jm-search-bar {
+    padding: 2px 11px 2px 6px;
+    gap: 2px;
+  }
+  #quick .jm-query {
+    font-size: 14px;
+    min-height: 42px;
+  }
+  #quick .jm-submit {
+    width: 32px;
+  }
+  .snapMe,
+  .btn.weatherButton,
+  .btn.newDot {
+    height: 46px;
+    min-height: 46px;
+  }
+  .snapMe,
+  .btn.newDot {
+    width: 46px;
+  }
+  .btn.weatherButton {
+    padding: 0 12px;
+    font-size: 14px;
+    gap: 4px;
+  }
+  .btn.weatherButton svg {
+    width: 17px;
+  }
+  .searching .mapTopRight {
+    display: none;
+  }
+  .searching #quick {
+    max-width: 100%;
+  }
+  .searching #quick .shut {
+    top: 2px;
+  }
+  #route .jm-toolbar {
+    top: calc(65px + env(safe-area-inset-top));
+    right: 1px;
+    gap: 7px;
+  }
+  #route .jm-toolbar .jm-btn,
+  .mapTools .round {
+    width: 38px;
+    height: 38px;
+    min-height: 38px;
+  }
+  .mapTools {
+    top: calc(210px + env(safe-area-inset-top));
+    bottom: auto;
+    right: 10px;
+    gap: 7px;
+  }
+  .mapTools .marks {
+    display: none !important;
+  }
+  .mapTools .where svg {
+    width: 19px;
+  }
+  .snapSheet {
+    top: auto;
+    left: 0;
+    right: 0;
+    bottom: var(--bottom);
+    width: 100%;
+    height: calc(var(--half) - var(--bottom) + 1px);
+    border-radius: 26px 26px 0 0;
+    transition: height 0.22s cubic-bezier(0.2, 0.8, 0.35, 1);
+    z-index: 4;
+  }
+  .mapPage[data-sheet='full'] .snapSheet {
+    height: calc(100dvh - var(--bottom) - 74px - env(safe-area-inset-top));
+  }
+  .mapPage[data-sheet='mini'] .snapSheet {
+    height: 68px;
+  }
+  .mapPage:not([data-sheet='full']) .appHead,
+  .mapPage:not([data-sheet='full']) .storyCaption,
+  .mapPage[data-sheet='mini'] :is(.drawerBody, .sheetEnd) {
+    display: none;
+  }
+  .mapPage[data-sheet='mini'] .miniLine {
+    display: flex;
+    padding: 0 18px;
+    gap: 8px;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .miniLine button:first-child {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    width: 100%;
+    text-align: left;
+    min-width: 0;
+  }
+  .miniLine b {
+    font-size: 17px;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+  .miniLine svg {
+    transform: rotate(180deg);
+  }
+  .pull {
+    display: grid;
+    place-items: center;
+    width: 100%;
+    height: 22px;
+    flex-shrink: 0;
+    touch-action: none;
+    cursor: ns-resize;
+  }
+  .pull span {
+    background: #d4d4db;
+    border-radius: 10px;
+    width: 42px;
+    height: 5px;
+  }
+  .appHead {
+    padding: 0 17px 11px;
+  }
+  .drawerBody {
+    padding: 0 17px 8px;
+    scrollbar-width: none;
+  }
+  .drawerContent .dates {
+    margin: 8px 0;
+    gap: 5px;
+  }
+  .storyRow {
+    padding: 2px 0 10px;
+    margin: 0 0 11px;
+    justify-content: space-around;
+    gap: 14px;
+  }
+  .story {
+    font-size: 12px;
+    gap: 3px;
+  }
+  .story span {
+    width: 54px;
+    height: 54px;
+  }
+  .story span img {
+    border-width: 2px;
+  }
+  .tripTitle {
+    margin: 0;
+    gap: 5px;
+  }
+  .tripTitle h1 {
+    font-size: 20px;
+  }
+  .tripTitle p {
+    margin-top: 3px;
+    font-size: 12px;
+  }
+  .appHead .brand {
+    font-size: 22px;
+  }
+  .ownerLine {
+    margin: 0 -10px 5px;
+  }
+  .ownerLine .btn {
+    font-size: 12px;
+    min-height: 30px;
+  }
+  .sheetEnd {
+    padding: 7px 16px 10px;
+  }
+  .sheetEnd .btn {
+    min-height: 42px;
+    font-size: 14px;
+  }
+  .timeline .station {
+    padding: 8px 2px;
+  }
+  .station h3 {
+    font-size: 15px;
+  }
+  .station .thumb,
+  .station .topic {
+    width: 45px;
+    height: 45px;
+  }
+  .snapDock {
+    bottom: 0;
+    height: var(--bottom);
+    border-radius: 0;
+    box-shadow: none;
+    border-top: 1px solid #eeeef1;
+    width: 100%;
+    padding: 1px 9px env(safe-area-inset-bottom);
+    z-index: 5;
+  }
+  .snapDock button {
+    font-size: 11px;
+    gap: 2px;
+  }
+  .snapDock .bolt span {
+    width: 50px;
+    min-height: 50px;
+  }
+  #route .jm-attribution {
+    font-size: 9px;
+    bottom: var(--half);
+    line-height: 12px;
+    left: 0;
+    right: auto;
+  }
+  .mapPage[data-sheet='mini'] #route .jm-attribution {
+    bottom: calc(var(--bottom) + 68px);
+  }
+  #route .jm-status {
+    top: calc(70px + env(safe-area-inset-top));
+    left: 12px;
+    font-size: 11px;
+    padding: 5px 8px;
+  }
+  #route .jm-marker .markerPic {
+    width: 44px;
+    height: 44px;
+    left: -22px;
+    border-width: 3px;
+  }
+  #route .jm-marker strong {
+    font-size: 11px;
+    padding: 4px 7px;
+    top: 4px;
+    max-width: 114px;
+  }
+  #route .jm-marker em {
+    height: 19px;
+    min-width: 19px;
+    font-size: 11px;
+    border-width: 2px;
+  }
+  #route .jm-marker.onLeft strong {
+    right: -10px;
+  }
+  #route .jm-marker.onRight strong {
+    left: -9px;
+  }
+  .bubble,
+  #route .jm-directions {
+    width: calc(100% - 24px);
+    bottom: calc(var(--bottom) + 82px);
+    max-height: calc(100dvh - 236px);
+    padding: 14px;
+  }
+  #weather {
+    top: calc(69px + env(safe-area-inset-top));
+    right: 12px;
+    bottom: auto;
+    max-height: calc(100dvh - 230px);
+  }
+  dialog,
+  dialog.wide {
+    width: 100%;
+    max-width: 100%;
+    max-height: 94dvh;
+    position: fixed;
+    margin: auto 0 0;
+    bottom: 0;
+    border-radius: 26px 26px 0 0;
+  }
+  dialog form {
+    max-height: 94dvh;
+  }
+  .mfoot {
+    padding-bottom: calc(12px + env(safe-area-inset-bottom));
+  }
+  #toast {
+    bottom: calc(var(--bottom) + 71px);
+  }
+}
+@media (max-width: 385px) {
+  .btn.weatherButton {
+    padding: 0 9px;
+  }
+  .editing .mapTop .newDot {
+    display: none;
+  }
+  .mapPage {
+    --half: 46dvh;
+  }
+  .story span {
+    width: 45px;
+    height: 45px;
+  }
+  .storyRow {
+    gap: 7px;
+  }
+  .story {
+    font-size: 11px;
+  }
+  .btn.miniNew {
+    padding: 0 12px;
+    font-size: 13px;
+  }
+  .appHead {
+    gap: 6px;
+  }
+  .drawerBody {
+    padding-inline: 14px;
+  }
+}
+@media (max-height: 700px) and (max-width: 780px) {
+  .mapPage[data-sheet='half'] #ideas {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+@media print {
+  .mapPage,
+  .mapPage .snapSheet,
+  .drawerBody,
+  .drawerContent,
+  .timeline {
+    display: block !important;
+    position: static !important;
+    overflow: visible !important;
+    height: auto !important;
+    width: 100% !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+  }
+  .snapSheet .tripTitle,
+  .snapSheet .station {
+    display: flex !important;
+  }
+  .mapPage
+    :is(
+      .mapTop,
+      #route,
+      .mapTools,
+      .pull,
+      .miniLine,
+      .snapDock,
+      .appHead,
+      .sheetEnd,
+      .ownerLine,
+      #ideas,
+      .bubble,
+      .moveCol,
+      .subtools
+    ) {
+    display: none !important;
+  }
+  .printOnly {
+    display: block;
+    font-size: 12px;
+  }
+}
+.timeline .waypoint:has(+ .legTime):before {
+  content: '';
+  position: absolute;
+  left: 17px;
+  width: 1px;
+  top: 52%;
+  height: 100%;
+  border-left: 2px dashed #dadddf;
+}
+.timeline .legTime,
+.snapSheet .station {
+  isolation: isolate;
+}
+.legTime:before {
+  z-index: 0;
+}
+.mapPage .jm-status[hidden] {
+  display: none;
+}
+@media (max-width: 780px) {
+  .bubble,
+  .routing #route .jm-directions {
+    animation: comeIn 0.19s ease-out both;
+  }
+  .mapPage[data-sheet='mini'] .snapSheet {
+    transition-duration: 0.145s;
+  }
+  .mapPage[data-sheet='half'].demo .timeline {
+    padding-top: 8px;
+  }
+  .mapPage[data-sheet='half'].demo .drawerBody {
+    mask-image: linear-gradient(#000 calc(100% - 14px), transparent);
+  }
+}
+@keyframes comeIn {
+  0% {
+    opacity: 0;
+    translate: 0 8px;
+  }
+  100% {
+    opacity: 1;
+    translate: none;
+  }
+}

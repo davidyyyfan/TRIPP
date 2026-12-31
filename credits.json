@@ -1,0 +1,96 @@
+[
+  {
+    "file": "dali.jpg",
+    "caption": "中国云南 · 大理洱海",
+    "author": "Wenhao Ruan",
+    "page": "https://unsplash.com/photos/a-town-on-a-lake-with-mountains-in-the-background-7TQeEZDG_Dk",
+    "source": "https://images.unsplash.com/photo-1678620071844-8377e26f1944?w=1100&q=85&fm=jpg",
+    "license": "Unsplash License",
+    "licenseUrl": "https://unsplash.com/license"
+  },
+  {
+    "file": "chengdu.jpg",
+    "caption": "中国四川 · 成都大熊猫",
+    "author": "Peter Burdon",
+    "page": "https://unsplash.com/photos/white-and-black-panda-on-green-grass-during-daytime-VWy0C3oOmQk",
+    "source": "https://images.unsplash.com/photo-1617910879258-2aff8026515d?w=1100&q=85&fm=jpg",
+    "license": "Unsplash License",
+    "licenseUrl": "https://unsplash.com/license"
+  },
+  {
+    "file": "kyoto.jpg",
+    "caption": "日本京都 · 八坂塔",
+    "author": "Willian Justen de Vasconcellos",
+    "page": "https://unsplash.com/photos/a-narrow-street-with-a-pagoda-in-the-background-Njd1TRaJj7w",
+    "source": "https://images.unsplash.com/photo-1678107658612-77363dd4c25c?w=1100&q=85&fm=jpg",
+    "license": "Unsplash License",
+    "licenseUrl": "https://unsplash.com/license"
+  },
+  {
+    "file": "hero.jpg",
+    "caption": "希腊 · 瓦西利基湾",
+    "author": "Ben Elliott",
+    "page": "https://unsplash.com/photos/coastal-town-nestled-beside-a-turquoise-bay-and-green-hills-NiOPirTGtRQ",
+    "source": "https://images.unsplash.com/photo-1775649135113-51d710c37983?w=1920&q=85&fm=jpg",
+    "license": "Unsplash License",
+    "licenseUrl": "https://unsplash.com/license"
+  },
+  {
+    "file": "mountain.jpg",
+    "caption": "瑞士 · 少女峰",
+    "author": "Evan Qu",
+    "page": "https://unsplash.com/photos/snow-covered-mountain-under-clear-blue-sky-gavHhTYBi5Y",
+    "source": "https://images.unsplash.com/photo-1508182075497-ce607dfc19db?w=1100&q=85&fm=jpg",
+    "license": "Unsplash License",
+    "licenseUrl": "https://unsplash.com/license"
+  },
+  {
+    "file": "island.jpg",
+    "caption": "马尔代夫 · 托杜岛",
+    "author": "Adam Juman",
+    "page": "https://unsplash.com/photos/beautiful-beach-with-turquoise-water-and-palm-trees-0JaiQiU5bgw",
+    "source": "https://images.unsplash.com/photo-1746131272890-6f7f2678743c?w=1100&q=85&fm=jpg",
+    "license": "Unsplash License",
+    "licenseUrl": "https://unsplash.com/license"
+  },
+  {
+    "file": "stop1.jpg",
+    "caption": "日本京都 · 清水寺",
+    "author": "Martin Falbisoner",
+    "page": "https://commons.wikimedia.org/wiki/File:Kiyomizu-dera,_Kyoto,_November_2016_-01.jpg",
+    "source": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/83/Kiyomizu-dera,_Kyoto,_November_2016_-01.jpg/500px-Kiyomizu-dera,_Kyoto,_November_2016_-01.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "note": "Wikimedia Commons 缩略图，界面按比例裁切展示，照片保留原许可。"
+  },
+  {
+    "file": "stop2.jpg",
+    "caption": "日本京都 · 二年坂",
+    "author": "Basile Morin",
+    "page": "https://commons.wikimedia.org/wiki/File:Pedestrian_road_with_pavements_and_paper_umbrellas,_Higashiyama-ku,_Kyoto,_Japan,_early_morning.jpg",
+    "source": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/66/Pedestrian_road_with_pavements_and_paper_umbrellas,_Higashiyama-ku,_Kyoto,_Japan,_early_morning.jpg/500px-Pedestrian_road_with_pavements_and_paper_umbrellas,_Higashiyama-ku,_Kyoto,_Japan,_early_morning.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "note": "Wikimedia Commons 缩略图，界面按比例裁切展示，照片保留原许可。"
+  },
+  {
+    "file": "stop3.jpg",
+    "caption": "日本京都 · 八坂神社",
+    "author": "DXR",
+    "page": "https://commons.wikimedia.org/wiki/File:Nishiromon_Gate,_Yasaka_Shrine,_Kyoto,_West_view_20190416_1.jpg",
+    "source": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/86/Nishiromon_Gate,_Yasaka_Shrine,_Kyoto,_West_view_20190416_1.jpg/500px-Nishiromon_Gate,_Yasaka_Shrine,_Kyoto,_West_view_20190416_1.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "note": "Wikimedia Commons 缩略图，界面按比例裁切展示，照片保留原许可。"
+  },
+  {
+    "file": "stop4.jpg",
+    "caption": "日本京都 · 花见小路",
+    "author": "663highland",
+    "page": "https://commons.wikimedia.org/wiki/File:150124_Gion_Kyoto_Japan02s3.jpg",
+    "source": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f1/150124_Gion_Kyoto_Japan02s3.jpg/500px-150124_Gion_Kyoto_Japan02s3.jpg",
+    "license": "CC BY 2.5",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.5/",
+    "note": "Wikimedia Commons 缩略图，界面按比例裁切展示，照片保留原许可。"
+  }
+]
