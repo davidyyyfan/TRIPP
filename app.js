@@ -292,11 +292,31 @@ try {
   notifier = new BroadcastChannel(storage)
   notifier.onmessage = () => refreshLocal()
 } catch {}
+import { packUI } from './packui.js'
+import { canRelay } from './relay.js'
+const packs = packUI({
+  modal,
+  h,
+  I,
+  saveFile,
+  create,
+  getTrip,
+  storeTrip,
+  go,
+  close,
+  notice,
+  notifier,
+  log,
+  publicProfile,
+})
+let joining
 const isLocal = () => current?.role === 'owner'
 function resetRoom() {
   roster = []
   room?.close()
   client?.close()
+  joining?.abort()
+  joining = null
   room = null
   client = null
   pending = null
@@ -304,6 +324,7 @@ function resetRoom() {
   undo = null
 }
 function status() {
+  if ($('#roomHealth')) $('#roomHealth').textContent = room?.health || '协作已结束'
   if ($('#state')) $('#state').innerHTML = syncLabel()
   if ($('#online')) $('#online').textContent = room ? '已连接 ' + room.count + ' 位旅伴' : '协作已结束'
 }
@@ -367,8 +388,9 @@ async function hostSave(version, next, who, summary, valid) {
   receive(result)
   return result
 }
-async function create(d, extra = []) {
+async function create(d, extra = [], origin = null) {
   const t = { id: uid(), role: 'owner', data: d, version: 1, updated: Date.now(), history: [] }
+  if (origin) t.packOrigin = origin
   await storeTrip(t, 0, extra)
   close()
   go('trip/' + t.id)
@@ -437,7 +459,7 @@ function header() {
 function syncLabel() {
   if (sample()) return '灵感路线'
   if (isLocal()) return room ? '协作中 · ' + room.count : '本机已保存'
-  return disconnected ? '已断开' : current.role === 'viewer' ? '只读' : '协作中'
+  return disconnected ? '已断开' : current.role === 'viewer' ? '只读' : client?.relay ? '兼容协作' : '协作中'
 }
 function stories() {
   return `<div class="storyRow">${plans.map((p, i) => `<button type="button" data-a="sample:${i}" class="story ${sample() && +current.id === i ? 'now' : ''}"><span><img src="${img(p.cover)}" alt=""></span><b>${h(p.title.split(' · ')[0])}</b></button>`).join('')}<button type="button" class="story yours" data-a="library"><span>${I('Luggage', 26)}</span><b>我的旅行</b></button></div>`
@@ -658,7 +680,7 @@ function optimize() {
   )
 }
 
-async function route() {
+async function route(manual) {
   const rev = ++serial
   cleanup.splice(0).forEach((f) => f?.())
   close()
@@ -668,9 +690,30 @@ async function route() {
   day = 0
   allDays = false
   sheet = 'half'
-  const [mode, id, k] = location.hash.slice(1).split('/')
+  const [mode, id, k, transport, ...extra] = location.hash.slice(1).split('/')
   app.innerHTML = '<div class="loader">正在打开行程…</div>'
   try {
+    if (mode === 'pack') {
+      const raw = location.hash
+      app.innerHTML =
+        header() +
+        '<main class="wrap empty"><h2>旅伴发来的行程</h2><p>先预览副本，再决定是否保存到本机。</p>' +
+        B('reload', '预览副本', 'RefreshCw') +
+        B('home', '返回首页', 'Home', 'primary') +
+        '</main>'
+      await packs.receive(raw)
+      return
+    }
+    if (
+      mode === 'join' &&
+      (!/^[a-f0-9-]{36}$/.test(id) ||
+        !/^[a-f0-9]{48}$/.test(k) ||
+        extra.length ||
+        ![undefined, 'm', 'h'].includes(transport))
+    )
+      throw Object.assign(Error('邀请链接不完整。请复制完整链接，在「头像 → 加入协作」中粘贴。'), {
+        code: 'malformed',
+      })
     if (!['trip', 'sample', 'join'].includes(mode)) {
       try {
         drafts = await allTrips()
@@ -689,10 +732,26 @@ async function route() {
       s = { role: 'sample', id, data: makeTrip(plans[+id]), history: [] }
     if (mode === 'trip' && /^[0-9a-f-]{36}$/.test(id)) s = await getTrip(id)
     if (mode === 'join' && /^[0-9a-f-]{36}$/.test(id) && /^[a-f0-9]{48}$/.test(k)) {
+      joining = new AbortController()
+      const path =
+        transport === 'h' || (manual === 'https' && transport === 'm')
+          ? 'https'
+          : transport === 'm'
+            ? 'auto'
+            : 'direct'
+      const title = transport
+        ? '将尝试建立直连或通过 ppng.io 转发加密数据。'
+        : '这是直连邀请。请让发起人保持行程在前台。'
       app.innerHTML =
-        '<div class="loader"><div>正在与旅伴建立连接…<br><br>' +
-        B('home', '返回首页', 'Home', 'small') +
-        '</div></div>'
+        header() +
+        '<main class="inviteWait"><span class="inviteBadge">' +
+        I('Users', 32) +
+        '</span><h2 id="joinStep" aria-live="polite">正在连接旅伴…</h2><p>' +
+        title +
+        '加入后同行成员可以看到你的昵称和头像。</p><div>' +
+        B('home', '取消', 'X', 'plain') +
+        (path === 'auto' ? B('tryRelay', '使用兼容通道', 'RefreshCw', 'primary') : '') +
+        '</div></main>'
       const c = await guestRoom(
         id,
         k,
@@ -710,6 +769,14 @@ async function route() {
         (people) => {
           if (rev === serial) updateRoster(people)
         },
+        {
+          mode: path,
+          signal: joining.signal,
+          progress: (message) => {
+            if (rev === serial && $('#joinStep')) $('#joinStep').textContent = message
+            if (rev === serial && message.includes('HTTPS')) app.querySelector('[data-a="tryRelay"]')?.remove()
+          },
+        },
       )
       if (rev !== serial) {
         c.close()
@@ -726,6 +793,34 @@ async function route() {
     scrollTo(0, 0)
   } catch (e) {
     if (rev !== serial) return
+    if (mode === 'join') {
+      const help = /MicroMessenger|QQ\/|Weibo|DingTalk/i.test(navigator.userAgent)
+        ? '点右上角「···」，选择在 Safari 或系统浏览器中打开。'
+        : '请在 Safari 或 Chrome 中打开完整的邀请链接。'
+      const reason = ['malformed', 'expired', 'full'].includes(e.code)
+        ? ''
+        : transport
+          ? '请让发起人保持行程在前台。'
+          : '这条邀请仅支持直连。请对方在新版行迹开启「手机兼容通道」，再发新链接。'
+      app.innerHTML =
+        header() +
+        '<main class="inviteWait"><span class="inviteBadge">' +
+        I('Users', 32) +
+        '</span><h2>暂时没连上旅伴</h2><p id="joinFailure">' +
+        h(e.message) +
+        '</p><section>' +
+        h(help) +
+        ' ' +
+        h(reason) +
+        ' 如果双方无法同时在线，可请对方在「邀请同行」里发送行程副本。</section><div>' +
+        B('reload', '重新连接', 'RefreshCw', 'primary') +
+        B('join', '粘贴新邀请', 'Link2', 'plain') +
+        '</div><div>' +
+        B('packLoad', '接收行程副本', 'Download', 'plain small') +
+        B('home', '返回首页', 'Home', 'plain small') +
+        '</div></main>'
+      return
+    }
     app.innerHTML =
       header() +
       '<main class="wrap empty"><h2>无法打开行程</h2><p>' +
@@ -743,7 +838,7 @@ window.addEventListener('pageshow', (e) => {
   if (e.persisted) route()
 })
 window.addEventListener('beforeunload', (e) => {
-  if (room?.count || dirty) {
+  if (room || dirty) {
     e.preventDefault()
     e.returnValue = ''
   }
@@ -1289,16 +1384,28 @@ function ask(title, body, ok, fn) {
   modal(title, '<p>' + body + '</p>', ok, fn)
 }
 function share() {
+  const packActions =
+    '<div class="packActions">' +
+    B('packShare', '发送行程副本', 'Copy', 'plain small') +
+    B('packLoad', '接收副本', 'Download', 'plain small') +
+    '</div>'
   if (!isLocal()) return
   if (!room)
     return modal(
       '邀请同行',
-      `<p>开启后，旅伴通过本次邀请实时加入。旅行计划保存在你的浏览器中，请保持页面打开。离开这个行程或刷新页面会结束协作。</p><p>旅伴可以查看全部行程、账本、旅记和预订号。所有参与者可见彼此的昵称和头像。附件只在你的设备上保存。请勿分享敏感信息。</p><p class="tip">使用 PeerJS 建立 WebRTC 直连，双方可能看到彼此的网络地址。部分公共网络会阻止连接。</p>`,
+      '<div class="inviteIntro"><b>实时协作</b><p>邀请旅伴一起改行程。你需要保持此页面在前台，离开或刷新行程后需要重新邀请。</p></div>' +
+        (canRelay()
+          ? '<section class="compatBox"><label><input type="checkbox" name="compat" checked>手机兼容通道</label><p>直连失败时，自动通过 ppng.io 转发加密数据。适合使用不同网络的旅伴。</p></section>'
+          : '<p>此浏览器仅能尝试直连，建议使用新版 Safari 或 Chrome。</p>') +
+        '<small>成员能看到昵称、头像、行程、预订号和账本。附件留在本机。直连时双方可能获知对方网络地址，请只发给可信旅伴。</small><div class="packIntro"><b>无法同时在线？</b><p>发一份能独立打开和修改的行程，旅伴改好后可发回。</p>' +
+        packActions +
+        '</div>',
       '开启协作',
-      async () => {
+      async (o) => {
         const rev = serial
         $('#error').textContent = '正在连接协作服务…'
         const r = await hostRoom({
+          compat: o.compat === 'on',
           load: () => getTrip(current.id),
           save: hostSave,
           profile: publicProfile(),
@@ -1331,15 +1438,19 @@ function share() {
   ]
   modal(
     '邀请同行',
-    `<div class="row"><b id="online">已连接 ${room.count} 位旅伴</b><div class="spacer"></div>${B('end', '结束协作', 'LogOut', 'danger plain small')}</div><p>${location.protocol === 'file:' ? '把相同的 HTML 文件和邀请码发给旅伴。旅伴打开自己的文件后，点「加入协作」并粘贴邀请码。' : '旅伴在浏览器打开邀请链接即可加入。'} 请保持当前行程打开，仅分享给信任的人。</p><div class="crewBar">${groupButton()}</div>` +
+    `<div class="row"><b id="online">已连接 ${room.count} 位旅伴</b><div class="spacer"></div>${B('end', '结束协作', 'LogOut', 'danger plain small')}</div><p>${location.protocol === 'file:' ? '把相同的 HTML 文件和邀请码发给旅伴。旅伴打开自己的文件后，点「加入协作」并粘贴邀请码。' : '旅伴在浏览器打开邀请链接即可加入。'} 请让此页面保持在前台，刷新后需重新邀请。</p><small id="roomHealth">${h(room.health)}</small><div class="crewBar">${groupButton()}</div>` +
       tools
         .map(([role, title, sub]) => {
           const t = room.links[role],
-            fragment = '#join/' + room.id + '/' + t,
-            url = (location.protocol === 'file:' ? '' : location.href.split('#')[0]) + fragment
+            fragment = '#join/' + room.id + '/' + t + (room.mode === 'https' ? '/h' : room.relay ? '/m' : ''),
+            url =
+              (location.protocol === 'file:'
+                ? ''
+                : location.origin + location.pathname + (location.protocol === 'https:' ? '?xj=2' : '')) + fragment
           return `<section class="shareBox"><div class="row"><h3>${role === 'editor' ? I('Pencil') : I('Eye')} ${title}</h3><div class="spacer"></div>${B('grant:' + role + ':' + (t ? 'disable' : 'enable'), t ? '关闭' : '生成邀请', t ? 'Link2Off' : 'Link2', t ? 'small plain danger' : 'small primary')}</div><p class="tip">${sub}</p>${t ? `<div class="row"><input id="url-${role}" aria-label="${title}" readonly value="${h(url)}">${B('copy:' + role, '复制', 'Copy', 'small') + ico('grant:' + role + ':rotate', '重置链接', 'RefreshCw')}</div>` : ''}</section>`
         })
-        .join(''),
+        .join('') +
+      packActions,
   )
 }
 function more() {
@@ -1444,8 +1555,16 @@ function doImport() {
     async (o) => {
       if (!o.upload || o.upload.size > 160 * 1024 * 1024) throw Error('请选择 160 MB 以内的 JSON 文件。')
       let result
+      const raw = await o.upload.text()
+      let src
       try {
-        result = recover(JSON.parse(await o.upload.text()))
+        src = JSON.parse(raw)
+      } catch {
+        throw Error('文件格式有误，请选择有效的行迹 JSON。')
+      }
+      if (src?.format === 'xingji-pack-1') return packs.receive(raw)
+      try {
+        result = recover(src)
       } catch {
         throw Error('文件格式有误，请选择有效的行迹 JSON。')
       }
@@ -1456,7 +1575,7 @@ function doImport() {
 const help = () =>
   modal(
     '使用帮助',
-    `<h3>用地图安排一天</h3><p>点击地图上的照片查看地点，爱心可收藏。搜索地名，或长按地图选择任意位置。进入自己的行程后，选好日期就能将地点加入当天。点「路线」后选交通方式并计算，可查看每段的时间与距离。天气按钮显示这一天的最高气温，灵感路线从今天起算。</p><p>手机上点击或拖动白色卡片顶部的短横线，可以展开和收起行程。点右上角头像可找到收藏、协作及导入入口。选择「头像 DIY」可以换装、上传照片和修改昵称。协作中点在线头像可以查看同行成员。</p><h3>行程保存在这台设备</h3><p>选择新建或使用模板，添加地点后可以直接搜索地名，也能手填坐标。点行程右侧的「更多」导出完整备份。在另一台设备上点击头像，选择「导入行程」即可恢复。清除浏览器数据、更换浏览器、移动本地 HTML 都可能导致原数据不可见。</p><h3>一起规划</h3><p>创建行程后点「邀请同行」。打开网页版链接即可加入。从本机 HTML 发起时，旅伴应打开同一版本的文件，点击头像进入「加入协作」粘贴邀请码。发起人要保持行程在线，退出或刷新后须重新邀请。行程内全部文字和坐标对参与者可见，附件仅保存在发起人本机。</p><h3>地图与实时资料</h3><p>地图随位置加载。在线检索会发送关键词，计算路线会发送站点坐标。天气按有坐标的首站获取，外币按可用的最新参考汇率计算，可以手动修改。地图、天气和汇率需要联网，公共服务可能限流，路线不含实时路况。</p><h3>预订和支付</h3><p>记录已购订单、收据和费用。订票、酒店付款或真实转账需在相应服务中完成。</p>` +
+    `<h3>用地图安排一天</h3><p>点击地图上的照片查看地点，爱心可收藏。搜索地名，或长按地图选择任意位置。进入自己的行程后，选好日期就能将地点加入当天。点「路线」后选交通方式并计算，可查看每段的时间与距离。天气按钮显示这一天的最高气温，灵感路线从今天起算。</p><p>手机上点击或拖动白色卡片顶部的短横线，可以展开和收起行程。点右上角头像可找到收藏、协作及导入入口。选择「头像 DIY」可以换装、上传照片和修改昵称。协作中点在线头像可以查看同行成员。</p><h3>行程保存在这台设备</h3><p>选择新建或使用模板，添加地点后可以直接搜索地名，也能手填坐标。点行程右侧的「更多」导出完整备份。在另一台设备上点击头像，选择「导入行程」即可恢复。清除浏览器数据、更换浏览器、移动本地 HTML 都可能导致原数据不可见。</p><h3>一起规划</h3><p>创建行程后点「邀请同行」。打开网页版链接即可加入。从本机 HTML 发起时，旅伴应打开同一版本的文件，点击头像进入「加入协作」粘贴邀请码。勾选手机兼容通道后，直连不通时会通过 ppng.io 转发加密数据。发起人要保持行程在前台，退出或刷新后须重新邀请。双方不能同时在线时，可以用「发送行程副本」，改好再发回。行程内全部文字和坐标对参与者可见，附件仅保存在发起人本机。</p><h3>地图与实时资料</h3><p>地图随位置加载。在线检索会发送关键词，计算路线会发送站点坐标。天气按有坐标的首站获取，外币按可用的最新参考汇率计算，可以手动修改。地图、天气和汇率需要联网，公共服务可能限流，路线不含实时路况。</p><h3>预订和支付</h3><p>记录已购订单、收据和费用。订票、酒店付款或真实转账需在相应服务中完成。</p>` +
       B('credits', '查看数据来源', 'Globe', 'small'),
   )
 function profile() {
@@ -1657,16 +1776,27 @@ async function action(a, p, q) {
 
   if (a === 'new') return openTrip()
   if (a === 'home') return go('')
-  if (a === 'reload') return route()
+  if (a === 'reload') {
+    void route()
+    return
+  }
+  if (a === 'tryRelay') {
+    void route('https')
+    return
+  }
+  if (a === 'packShare' && isLocal()) return packs.share(current)
+  if (a === 'packLoad') return packs.importPack()
   if (a === 'import') return doImport()
   if (a === 'join')
     return modal(
       '加入协作',
       input('url', '粘贴邀请链接或邀请码', '', 'placeholder="#join/…" required') +
-        '<p class="tip">请让发起人保持在线。加入后将直接连接对方的浏览器，请只接受可信旅伴的邀请。</p>',
+        '<p class="tip">请让发起人保持行程在前台。兼容邀请在需要时会通过 ppng.io 转发加密数据。</p>' +
+        B('packLoad', '接收行程副本', 'Download', 'plain small'),
       '加入行程',
       (o) => {
-        const m = o.url.match(/#join\/[a-f0-9-]{36}\/[a-f0-9]{48}$/)
+        if (o.url.includes('#pack/')) return packs.receive(o.url)
+        const m = o.url.match(/#join\/[a-f0-9-]{36}\/[a-f0-9]{48}(?:\/[hm])?$/)
         if (!m) throw Error('请粘贴完整的邀请链接或邀请码。')
         close()
         go(m[0].slice(1))

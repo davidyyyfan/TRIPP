@@ -56,7 +56,7 @@ const bundled = await esbuild.build({
     },
   ],
 })
-const css = ['app', 'map', 'live', 'plan', 'fresh', 'small', 'avatar']
+const css = ['app', 'map', 'live', 'plan', 'fresh', 'small', 'avatar', 'connect']
   .map((n) => read(n + '.css'))
   .join('\n')
   .replace('/images/hero.jpg', images.hero)
